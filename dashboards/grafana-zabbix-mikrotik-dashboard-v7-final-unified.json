@@ -1,0 +1,2643 @@
+﻿{
+    "time":  {
+                 "to":  "now",
+                 "from":  "now-6h"
+             },
+    "templating":  {
+                       "list":  [
+
+                                ]
+                   },
+    "editable":  true,
+    "__inputs":  [
+                     {
+                         "label":  "Zabbix",
+                         "pluginId":  "alexanderzobnin-zabbix-datasource",
+                         "name":  "DS_ZABBIX",
+                         "pluginName":  "Zabbix",
+                         "type":  "datasource"
+                     }
+                 ],
+    "refresh":  "30s",
+    "schemaVersion":  41,
+    "panels":  [
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "mappings":  [
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "0":  {
+                                                                                                           "text":  "DOWN"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             },
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "1":  {
+                                                                                                           "text":  "UP"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             }
+                                                                         ]
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  4,
+                                       "x":  0,
+                                       "h":  5
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "ICMP ping"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "stat",
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         }
+                                   },
+                       "title":  "Reachability"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "s"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  4,
+                                       "x":  4,
+                                       "h":  5
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "ICMP response time"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "stat",
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         }
+                                   },
+                       "title":  "RTT (last)"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "percent"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  4,
+                                       "x":  8,
+                                       "h":  5
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "ICMP loss"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "stat",
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         }
+                                   },
+                       "title":  "Loss (last)"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "unit":  "percent",
+                                                            "max":  100
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  4,
+                                       "x":  12,
+                                       "h":  5
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Disk-131072: Space utilization"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "stat",
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         }
+                                   },
+                       "title":  "Disk Utilization"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "unit":  "percent",
+                                                            "max":  100
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  8,
+                                       "x":  16,
+                                       "h":  5
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "#1: CPU utilization T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "CPU (#1..#4)"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "s"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  5,
+                                       "w":  12,
+                                       "x":  0,
+                                       "h":  7
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "ICMP response time"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ICMP Response Time"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "unit":  "percent",
+                                                            "max":  100
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  5,
+                                       "w":  12,
+                                       "x":  12,
+                                       "h":  7
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "ICMP loss"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ICMP Loss (%)"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "bps"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  12,
+                                       "w":  12,
+                                       "x":  0,
+                                       "h":  8
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface bridge(defconf): Bits received"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether1(): Bits received"
+                                                    },
+                                           "refId":  "B",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether2(): Bits received"
+                                                    },
+                                           "refId":  "C",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether3(): Bits received"
+                                                    },
+                                           "refId":  "D",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether4(): Bits received"
+                                                    },
+                                           "refId":  "E",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether5(): Bits received"
+                                                    },
+                                           "refId":  "F",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan1(): Bits received"
+                                                    },
+                                           "refId":  "G",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan2(): Bits received"
+                                                    },
+                                           "refId":  "H",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "All Interfaces Throughput RX"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "bps"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  12,
+                                       "w":  12,
+                                       "x":  12,
+                                       "h":  8
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface bridge(defconf): Bits sent"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether1(): Bits sent"
+                                                    },
+                                           "refId":  "B",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether2(): Bits sent"
+                                                    },
+                                           "refId":  "C",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether3(): Bits sent"
+                                                    },
+                                           "refId":  "D",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether4(): Bits sent"
+                                                    },
+                                           "refId":  "E",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether5(): Bits sent"
+                                                    },
+                                           "refId":  "F",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan1(): Bits sent"
+                                                    },
+                                           "refId":  "G",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan2(): Bits sent"
+                                                    },
+                                           "refId":  "H",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "All Interfaces Throughput TX"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "unit":  "none",
+                                                            "max":  2
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  20,
+                                       "w":  24,
+                                       "x":  0,
+                                       "h":  8
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface bridge(defconf): Operational status"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether1(): Operational status"
+                                                    },
+                                           "refId":  "B",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether2(): Operational status"
+                                                    },
+                                           "refId":  "C",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether3(): Operational status"
+                                                    },
+                                           "refId":  "D",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether4(): Operational status"
+                                                    },
+                                           "refId":  "E",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether5(): Operational status"
+                                                    },
+                                           "refId":  "F",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan1(): Operational status"
+                                                    },
+                                           "refId":  "G",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan2(): Operational status"
+                                                    },
+                                           "refId":  "H",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "All Interfaces Operational Status"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  28,
+                                       "w":  12,
+                                       "x":  0,
+                                       "h":  8
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface bridge(defconf): Inbound packets with errors"
+                                                    },
+                                           "refId":  "A1",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface bridge(defconf): Inbound packets discarded"
+                                                    },
+                                           "refId":  "A2",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether1(): Inbound packets with errors"
+                                                    },
+                                           "refId":  "A3",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether1(): Inbound packets discarded"
+                                                    },
+                                           "refId":  "A4",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether2(): Inbound packets with errors"
+                                                    },
+                                           "refId":  "A5",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether2(): Inbound packets discarded"
+                                                    },
+                                           "refId":  "A6",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether3(): Inbound packets with errors"
+                                                    },
+                                           "refId":  "A7",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether3(): Inbound packets discarded"
+                                                    },
+                                           "refId":  "A8",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether4(): Inbound packets with errors"
+                                                    },
+                                           "refId":  "A9",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether4(): Inbound packets discarded"
+                                                    },
+                                           "refId":  "A10",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether5(): Inbound packets with errors"
+                                                    },
+                                           "refId":  "A11",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether5(): Inbound packets discarded"
+                                                    },
+                                           "refId":  "A12",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan1(): Inbound packets with errors"
+                                                    },
+                                           "refId":  "A13",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan1(): Inbound packets discarded"
+                                                    },
+                                           "refId":  "A14",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan2(): Inbound packets with errors"
+                                                    },
+                                           "refId":  "A15",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan2(): Inbound packets discarded"
+                                                    },
+                                           "refId":  "A16",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "All Interfaces Inbound Errors+Discards"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  28,
+                                       "w":  12,
+                                       "x":  12,
+                                       "h":  8
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface bridge(defconf): Outbound packets with errors"
+                                                    },
+                                           "refId":  "B1",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface bridge(defconf): Outbound packets discarded"
+                                                    },
+                                           "refId":  "B2",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether1(): Outbound packets with errors"
+                                                    },
+                                           "refId":  "B3",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether1(): Outbound packets discarded"
+                                                    },
+                                           "refId":  "B4",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether2(): Outbound packets with errors"
+                                                    },
+                                           "refId":  "B5",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether2(): Outbound packets discarded"
+                                                    },
+                                           "refId":  "B6",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether3(): Outbound packets with errors"
+                                                    },
+                                           "refId":  "B7",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether3(): Outbound packets discarded"
+                                                    },
+                                           "refId":  "B8",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether4(): Outbound packets with errors"
+                                                    },
+                                           "refId":  "B9",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether4(): Outbound packets discarded"
+                                                    },
+                                           "refId":  "B10",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether5(): Outbound packets with errors"
+                                                    },
+                                           "refId":  "B11",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether5(): Outbound packets discarded"
+                                                    },
+                                           "refId":  "B12",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan1(): Outbound packets with errors"
+                                                    },
+                                           "refId":  "B13",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan1(): Outbound packets discarded"
+                                                    },
+                                           "refId":  "B14",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan2(): Outbound packets with errors"
+                                                    },
+                                           "refId":  "B15",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       },
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan2(): Outbound packets discarded"
+                                                    },
+                                           "refId":  "B16",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "All Interfaces Outbound Errors+Discards"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "bps"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  36,
+                                       "w":  8,
+                                       "x":  0,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface bridge(defconf): Bits received T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "bridge(defconf) RX/TX"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "unit":  "none",
+                                                            "max":  2
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  36,
+                                       "w":  8,
+                                       "x":  8,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface bridge(defconf): Operational status"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "bridge(defconf) Status"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  36,
+                                       "w":  8,
+                                       "x":  16,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface bridge(defconf): Inbound packets with errors T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "bridge(defconf) Err/Disc"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "bps"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  42,
+                                       "w":  8,
+                                       "x":  0,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether1(): Bits received T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ether1() RX/TX"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "unit":  "none",
+                                                            "max":  2
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  42,
+                                       "w":  8,
+                                       "x":  8,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether1(): Operational status"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ether1() Status"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  42,
+                                       "w":  8,
+                                       "x":  16,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether1(): Inbound packets with errors T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ether1() Err/Disc"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "bps"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  48,
+                                       "w":  8,
+                                       "x":  0,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether2(): Bits received T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ether2() RX/TX"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "unit":  "none",
+                                                            "max":  2
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  48,
+                                       "w":  8,
+                                       "x":  8,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether2(): Operational status"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ether2() Status"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  48,
+                                       "w":  8,
+                                       "x":  16,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether2(): Inbound packets with errors T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ether2() Err/Disc"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "bps"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  54,
+                                       "w":  8,
+                                       "x":  0,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether3(): Bits received T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ether3() RX/TX"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "unit":  "none",
+                                                            "max":  2
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  54,
+                                       "w":  8,
+                                       "x":  8,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether3(): Operational status"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ether3() Status"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  54,
+                                       "w":  8,
+                                       "x":  16,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether3(): Inbound packets with errors T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ether3() Err/Disc"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "bps"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  60,
+                                       "w":  8,
+                                       "x":  0,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether4(): Bits received T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ether4() RX/TX"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "unit":  "none",
+                                                            "max":  2
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  60,
+                                       "w":  8,
+                                       "x":  8,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether4(): Operational status"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ether4() Status"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  60,
+                                       "w":  8,
+                                       "x":  16,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether4(): Inbound packets with errors T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ether4() Err/Disc"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "bps"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  66,
+                                       "w":  8,
+                                       "x":  0,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether5(): Bits received T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ether5() RX/TX"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "unit":  "none",
+                                                            "max":  2
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  66,
+                                       "w":  8,
+                                       "x":  8,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether5(): Operational status"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ether5() Status"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  66,
+                                       "w":  8,
+                                       "x":  16,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface ether5(): Inbound packets with errors T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "ether5() Err/Disc"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "bps"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  72,
+                                       "w":  8,
+                                       "x":  0,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan1(): Bits received T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "wlan1() RX/TX"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "unit":  "none",
+                                                            "max":  2
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  72,
+                                       "w":  8,
+                                       "x":  8,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan1(): Operational status"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "wlan1() Status"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  72,
+                                       "w":  8,
+                                       "x":  16,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan1(): Inbound packets with errors T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "wlan1() Err/Disc"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "bps"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  78,
+                                       "w":  8,
+                                       "x":  0,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan2(): Bits received T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "wlan2() RX/TX"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "unit":  "none",
+                                                            "max":  2
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  78,
+                                       "w":  8,
+                                       "x":  8,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan2(): Operational status"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "wlan2() Status"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  78,
+                                       "w":  8,
+                                       "x":  16,
+                                       "h":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan2(): Inbound packets with errors T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "wlan2() Err/Disc"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  84,
+                                       "w":  12,
+                                       "x":  0,
+                                       "h":  7
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan1(): AP registered clients T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "WLAN AP Registered Clients"
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  84,
+                                       "w":  12,
+                                       "x":  12,
+                                       "h":  7
+                                   },
+                       "targets":  [
+                                       {
+                                           "queryType":  "0",
+                                           "group":  {
+                                                         "filter":  "Network devices"
+                                                     },
+                                           "item":  {
+                                                        "filter":  "Interface wlan1(): AP noise floor T"
+                                                    },
+                                           "refId":  "A",
+                                           "resultFormat":  "time_series",
+                                           "host":  {
+                                                        "filter":  "MikotikVPN"
+                                                    },
+                                           "mode":  0,
+                                           "functions":  [
+
+                                                         ]
+                                       }
+                                   ],
+                       "datasource":  {
+                                          "type":  "alexanderzobnin-zabbix-datasource",
+                                          "uid":  "${DS_ZABBIX}"
+                                      },
+                       "type":  "timeseries",
+                       "title":  "WLAN AP Noise Floor"
+                   }
+               ],
+    "annotations":  {
+                        "list":  [
+
+                                 ]
+                    },
+    "style":  "dark",
+    "graphTooltip":  1,
+    "version":  1,
+    "timezone":  "",
+    "tags":  [
+                 "zabbix",
+                 "mikrotik",
+                 "final",
+                 "unified"
+             ],
+    "uid":  "mikrotik-zbx-v7-final",
+    "title":  "MikroTik Monitoring Final Unified (V7)",
+    "weekStart":  "",
+    "id":  null
+}

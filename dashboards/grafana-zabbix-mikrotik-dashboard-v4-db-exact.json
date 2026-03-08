@@ -1,0 +1,139 @@
+﻿{
+  "__inputs": [
+    {
+      "name": "DS_ZABBIX",
+      "label": "Zabbix",
+      "type": "datasource",
+      "pluginId": "alexanderzobnin-zabbix-datasource",
+      "pluginName": "Zabbix"
+    }
+  ],
+  "annotations": { "list": [] },
+  "editable": true,
+  "graphTooltip": 1,
+  "id": null,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Reachability",
+      "gridPos": { "h": 5, "w": 4, "x": 0, "y": 0 },
+      "datasource": { "type": "alexanderzobnin-zabbix-datasource", "uid": "${DS_ZABBIX}" },
+      "targets": [{ "refId": "A", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "ICMP ping" }, "functions": [], "mode": 0, "resultFormat": "time_series" }],
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "none" },
+      "fieldConfig": { "defaults": { "mappings": [{ "type": "value", "options": { "0": { "text": "DOWN" } } }, { "type": "value", "options": { "1": { "text": "UP" } } }] }, "overrides": [] }
+    },
+    {
+      "type": "stat",
+      "title": "RTT (last)",
+      "gridPos": { "h": 5, "w": 4, "x": 4, "y": 0 },
+      "datasource": { "type": "alexanderzobnin-zabbix-datasource", "uid": "${DS_ZABBIX}" },
+      "targets": [{ "refId": "A", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "ICMP response time" }, "functions": [], "mode": 0, "resultFormat": "time_series" }],
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "none" },
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] }
+    },
+    {
+      "type": "stat",
+      "title": "Loss (last)",
+      "gridPos": { "h": 5, "w": 4, "x": 8, "y": 0 },
+      "datasource": { "type": "alexanderzobnin-zabbix-datasource", "uid": "${DS_ZABBIX}" },
+      "targets": [{ "refId": "A", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "ICMP loss" }, "functions": [], "mode": 0, "resultFormat": "time_series" }],
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "none" },
+      "fieldConfig": { "defaults": { "unit": "percent" }, "overrides": [] }
+    },
+    {
+      "type": "stat",
+      "title": "Disk Utilization",
+      "gridPos": { "h": 5, "w": 4, "x": 12, "y": 0 },
+      "datasource": { "type": "alexanderzobnin-zabbix-datasource", "uid": "${DS_ZABBIX}" },
+      "targets": [{ "refId": "A", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "Disk-131072: Space utilization" }, "functions": [], "mode": 0, "resultFormat": "time_series" }],
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "none" },
+      "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 }, "overrides": [] }
+    },
+    {
+      "type": "timeseries",
+      "title": "CPU (#1..#4)",
+      "gridPos": { "h": 5, "w": 8, "x": 16, "y": 0 },
+      "datasource": { "type": "alexanderzobnin-zabbix-datasource", "uid": "${DS_ZABBIX}" },
+      "targets": [
+        { "refId": "A", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "#1: CPU utilization" }, "functions": [], "mode": 0, "resultFormat": "time_series" },
+        { "refId": "B", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "#2: CPU utilization" }, "functions": [], "mode": 0, "resultFormat": "time_series" },
+        { "refId": "C", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "#3: CPU utilization" }, "functions": [], "mode": 0, "resultFormat": "time_series" },
+        { "refId": "D", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "#4: CPU utilization" }, "functions": [], "mode": 0, "resultFormat": "time_series" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 }, "overrides": [] }
+    },
+    {
+      "type": "timeseries",
+      "title": "ICMP Response Time",
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 5 },
+      "datasource": { "type": "alexanderzobnin-zabbix-datasource", "uid": "${DS_ZABBIX}" },
+      "targets": [{ "refId": "A", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "ICMP response time" }, "functions": [], "mode": 0, "resultFormat": "time_series" }],
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] }
+    },
+    {
+      "type": "timeseries",
+      "title": "ICMP Loss (%)",
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 5 },
+      "datasource": { "type": "alexanderzobnin-zabbix-datasource", "uid": "${DS_ZABBIX}" },
+      "targets": [{ "refId": "A", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "ICMP loss" }, "functions": [], "mode": 0, "resultFormat": "time_series" }],
+      "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 }, "overrides": [] }
+    },
+    {
+      "type": "timeseries",
+      "title": "ether1 Throughput RX",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 12 },
+      "datasource": { "type": "alexanderzobnin-zabbix-datasource", "uid": "${DS_ZABBIX}" },
+      "targets": [{ "refId": "A", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "Interface ether1(): Bits received" }, "functions": [], "mode": 0, "resultFormat": "time_series" }],
+      "fieldConfig": { "defaults": { "unit": "bps" }, "overrides": [] }
+    },
+    {
+      "type": "timeseries",
+      "title": "ether1 Throughput TX",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 12 },
+      "datasource": { "type": "alexanderzobnin-zabbix-datasource", "uid": "${DS_ZABBIX}" },
+      "targets": [{ "refId": "A", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "Interface ether1(): Bits sent" }, "functions": [], "mode": 0, "resultFormat": "time_series" }],
+      "fieldConfig": { "defaults": { "unit": "bps" }, "overrides": [] }
+    },
+    {
+      "type": "timeseries",
+      "title": "ether1 Inbound Errors/Discards",
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 20 },
+      "datasource": { "type": "alexanderzobnin-zabbix-datasource", "uid": "${DS_ZABBIX}" },
+      "targets": [
+        { "refId": "A", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "Interface ether1(): Inbound packets with errors" }, "functions": [], "mode": 0, "resultFormat": "time_series" },
+        { "refId": "B", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "Interface ether1(): Inbound packets discarded" }, "functions": [], "mode": 0, "resultFormat": "time_series" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] }
+    },
+    {
+      "type": "timeseries",
+      "title": "ether1 Outbound Errors/Discards",
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 20 },
+      "datasource": { "type": "alexanderzobnin-zabbix-datasource", "uid": "${DS_ZABBIX}" },
+      "targets": [
+        { "refId": "A", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "Interface ether1(): Outbound packets with errors" }, "functions": [], "mode": 0, "resultFormat": "time_series" },
+        { "refId": "B", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "Interface ether1(): Outbound packets discarded" }, "functions": [], "mode": 0, "resultFormat": "time_series" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] }
+    },
+    {
+      "type": "timeseries",
+      "title": "ether1 Operational Status",
+      "gridPos": { "h": 7, "w": 24, "x": 0, "y": 27 },
+      "datasource": { "type": "alexanderzobnin-zabbix-datasource", "uid": "${DS_ZABBIX}" },
+      "targets": [{ "refId": "A", "queryType": "0", "group": { "filter": "Network devices" }, "host": { "filter": "MikotikVPN" }, "item": { "filter": "Interface ether1(): Operational status" }, "functions": [], "mode": 0, "resultFormat": "time_series" }],
+      "fieldConfig": { "defaults": { "unit": "none", "min": 0, "max": 2 }, "overrides": [] }
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 41,
+  "style": "dark",
+  "tags": ["zabbix", "mikrotik", "db-exact"],
+  "templating": { "list": [] },
+  "time": { "from": "now-6h", "to": "now" },
+  "timezone": "",
+  "title": "MikroTik Monitoring (DB Exact v4)",
+  "uid": "mikrotik-zbx-v4-dbexact",
+  "version": 1,
+  "weekStart": ""
+}
